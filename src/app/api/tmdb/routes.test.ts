@@ -54,6 +54,21 @@ describe('talent route', () => {
   });
 });
 
+describe.each([
+  ['movie', getMovie, 'movieId'],
+  ['talent', getTalent, 'talentId'],
+])('%s route ID validation', (_name, get, param) => {
+  it.each(['../account', '603/../../account', '603?language=fr', 'abc'])(
+    'rejects %s without calling TMDB',
+    async (id) => {
+      const response = await get(request(`${param}=${encodeURIComponent(id)}`));
+
+      expect(response.type).toBe('error');
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+});
+
 describe('movies route', () => {
   it('discovers movies and translates sortBy and isNsfw', async () => {
     await getMovies(request('page=2&sortBy=Vote Average.Desc&isNsfw=false'));

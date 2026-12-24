@@ -9,8 +9,8 @@ import ReactQueryProvider from '@/providers/ReactQueryProvider';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'React Query App Movies',
-  description: 'Application using React Query to get Movies from TMDB',
+  title: 'RAE Movies',
+  description: 'Browse and search movies and cast from TMDB.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
