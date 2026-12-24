@@ -1,0 +1,12 @@
+# Supply chain settings. pnpm 11 reads these here, not from .npmrc.
+
+# Wait 7 days (in minutes) before installing a newly published version.
+minimumReleaseAge: 10080
+
+# Refuse to run scripts when node_modules has drifted from the lockfile.
+verifyDepsBeforeRun: error
+
+# Only these packages may run install scripts.
+allowBuilds:
+  '@biomejs/biome': false
+  esbuild: true
