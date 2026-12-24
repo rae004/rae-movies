@@ -1,0 +1,57 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # Matches minimumReleaseAge in pnpm-workspace.yaml: pnpm refuses anything
+    # newer, so an earlier PR would only fail CI.
+    cooldown:
+      default-days: 7
+    # The PR title becomes the squash commit, and release.yml reads its type.
+    # A bump to a runtime dependency is a `fix`, so it cuts a patch release;
+    # a dev-only bump is a `chore` and releases nothing.
+    commit-message:
+      prefix: "fix"
+      prefix-development: "chore"
+      include: "scope"
+    labels:
+      - dependencies
+    groups:
+      # React refuses to run when react and react-dom versions differ.
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+    # Majors to take by hand.
+    ignore:
+      # daisyUI 5 needs Tailwind 4, and together they are a restyle.
+      - dependency-name: daisyui
+        update-types: ["version-update:semver-major"]
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Follows the Node version in `engines` and CI.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    # Workflow-only changes never need a release.
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - dependencies
+      - ci

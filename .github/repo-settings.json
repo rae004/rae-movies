@@ -1,0 +1,21 @@
+{
+  "required_status_checks": [
+    "lint",
+    "type-check",
+    "test",
+    "build",
+    "title / Conventional title"
+  ],
+  "labels": [
+    {
+      "name": "dependencies",
+      "color": "0366d6",
+      "description": "Dependency update"
+    },
+    {
+      "name": "ci",
+      "color": "bfd4f2",
+      "description": "Workflows and GitHub Actions"
+    }
+  ]
+}
