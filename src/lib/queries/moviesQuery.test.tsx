@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react';
+import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useMoviesQuery } from '@/lib/queries/moviesQuery';
 import type { MoviesQueryProps } from '@/lib/types';
 
@@ -39,6 +39,8 @@ beforeEach(() => {
   fetchMock.mockResolvedValue(Response.json({ results: [] }));
   vi.stubGlobal('fetch', fetchMock);
 });
+
+afterEach(cleanup);
 
 describe('useMoviesQuery', () => {
   it('sends the default sort and adult filter', async () => {

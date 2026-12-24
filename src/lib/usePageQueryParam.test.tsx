@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import usePageQueryParam from '@/lib/usePageQueryParam';
 
 const fetchMock = vi.fn();
@@ -32,6 +32,10 @@ beforeEach(() => {
   onUrlUpdate.mockReset();
   vi.stubGlobal('fetch', fetchMock);
 });
+
+// Without Vitest globals, Testing Library does not unmount by itself, and a
+// hook left over from an earlier test keeps fetching.
+afterEach(cleanup);
 
 describe('usePageQueryParam', () => {
   it('uses defaults when the URL is empty', () => {
