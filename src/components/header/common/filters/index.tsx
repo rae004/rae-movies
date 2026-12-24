@@ -1,5 +1,5 @@
-import SortByFilter from '@/components/header/common/filters/SortByFilter';
 import CountryAndCertificationFilter from '@/components/header/common/filters/countryAndRatings/CountryAndCertificationFilter';
+import SortByFilter from '@/components/header/common/filters/SortByFilter';
 import type { FiltersProps } from '@/lib/types';
 import ToggleFilter from './toggleFilter';
 

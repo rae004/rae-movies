@@ -8,12 +8,12 @@ const svgArrowRight = (
     strokeWidth="1.5"
     stroke="currentColor"
     className="size-6">
+    <title>Arrow Right</title>
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
       d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5"
     />
-    <title>Arrow Right</title>
   </svg>
 );
 
@@ -25,17 +25,17 @@ const svgArrowLeft = (
     strokeWidth={1.5}
     stroke="currentColor"
     className="size-6">
+    <title>Arrow Left</title>
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
       d="m18.75 4.5-7.5 7.5 7.5 7.5m-6-15L5.25 12l7.5 7.5"
     />
-    <title>Arrow Left</title>
   </svg>
 );
 
 const validatePageNumber = (page: string) => {
-  const pageInt = Number.parseInt(page);
+  const pageInt = Number.parseInt(page, 10);
   if (pageInt < 1) return '1';
   if (pageInt > 500 || page.length > 3) return '500';
   return page;
@@ -85,13 +85,13 @@ export default function Pagination({
         className="join-item btn"
         onClick={() =>
           setPageFunction(
-            page !== '1' ? (Number.parseInt(page) - 1).toString() : '1',
+            page !== '1' ? (Number.parseInt(page, 10) - 1).toString() : '1',
           )
         }
         onKeyDown={(e) =>
           handleKeyDown(
             e,
-            page !== '1' ? (Number.parseInt(page) - 1).toString() : '1',
+            page !== '1' ? (Number.parseInt(page, 10) - 1).toString() : '1',
           )
         }>
         {svgArrowLeft}
@@ -116,9 +116,9 @@ export default function Pagination({
         type={'button'}
         className="join-item btn"
         onClick={() => {
-          setPageFunction(`${Number.parseInt(page) + 1}`);
+          setPageFunction(`${Number.parseInt(page, 10) + 1}`);
         }}
-        onKeyDown={(e) => handleKeyDown(e, `${Number.parseInt(page) + 1}`)}>
+        onKeyDown={(e) => handleKeyDown(e, `${Number.parseInt(page, 10) + 1}`)}>
         {svgArrowRight}
       </button>
       <button

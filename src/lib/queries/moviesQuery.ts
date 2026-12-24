@@ -1,5 +1,5 @@
-import type { MoviesQueryProps } from '@/lib/types';
 import { useQuery } from '@tanstack/react-query';
+import type { MoviesQueryProps } from '@/lib/types';
 
 const getQueryKey = ({ ...props }: MoviesQueryProps) => {
   const constructKey = (str: string) => {

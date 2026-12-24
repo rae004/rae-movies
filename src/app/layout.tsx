@@ -1,11 +1,10 @@
 import './globals.css';
-import GoogleAnalytics from '@/providers/GoogleAnalytics';
-import NextQueryParamsProvider from '@/providers/NextQueryParams';
-import ReactQueryProvider from '@/providers/ReactQueryProvider';
-import ThemeProvider from '@/providers/ThemeProvider';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import { type ReactNode, Suspense } from 'react';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
+import type { ReactNode } from 'react';
+import GoogleAnalytics from '@/providers/GoogleAnalytics';
+import ReactQueryProvider from '@/providers/ReactQueryProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -16,18 +15,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider>
-      <NextQueryParamsProvider>
-        <ReactQueryProvider>
-          <GoogleAnalytics />
-          <Suspense>
-            <body
-              className={`${inter.className} max-w-96 md:max-w-screen-xl w-full`}>
-              <main>{children}</main>
-            </body>
-          </Suspense>
-        </ReactQueryProvider>
-      </NextQueryParamsProvider>
-    </ThemeProvider>
+    // ThemePicker replaces data-theme with the saved theme once it mounts.
+    <html
+      lang="en"
+      className="flex flex-col items-center overflow-x-hidden"
+      data-theme="default"
+      suppressHydrationWarning>
+      <body className={`${inter.className} max-w-96 md:max-w-screen-xl w-full`}>
+        <NuqsAdapter>
+          <ReactQueryProvider>
+            <main>{children}</main>
+          </ReactQueryProvider>
+        </NuqsAdapter>
+        <GoogleAnalytics />
+      </body>
+    </html>
   );
 }

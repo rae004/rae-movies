@@ -8,5 +8,5 @@ verifyDepsBeforeRun: error
 
 # Only these packages may run install scripts.
 allowBuilds:
-  '@biomejs/biome': false
+  "@biomejs/biome": false
   esbuild: true

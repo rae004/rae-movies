@@ -1,9 +1,9 @@
+import { useSearchParams } from 'next/navigation';
 import ReloadIcon from '@/components/common/ReloadIcon';
 import CountriesElement from '@/components/header/common/filters/countryAndRatings/CountriesElement';
 import Ratings from '@/components/header/common/filters/countryAndRatings/RatingsElement';
 import useCertificationCountriesQuery from '@/lib/queries/certificationCountriesQuery';
 import type { CountryAndRatingFilterProps, Rating } from '@/lib/types';
-import { useSearchParams } from 'next/navigation';
 
 export const defaultCountryAndCertificationProps = {
   country: 'Country',
@@ -51,7 +51,6 @@ export default function CountryAndCertificationFilter({
         ratings={ratings}
       />
       <button
-        aria-checked={false}
         type={'reset'}
         onClick={() => resetFilter()}
         className="btn m-1">

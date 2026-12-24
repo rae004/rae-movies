@@ -1,8 +1,8 @@
-import ImageSkeleton from '@/components/common/ImageSkeleton';
-import type { CardProps } from '@/lib/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense, useState } from 'react';
+import ImageSkeleton from '@/components/common/ImageSkeleton';
+import type { CardProps } from '@/lib/types';
 
 const Card = ({ title, image, href }: CardProps) => {
   const imagePath = `https://image.tmdb.org/t/p/w342${image}`;

@@ -1,89 +1,88 @@
+import { parseAsString, useQueryStates } from 'nuqs';
 import { defaultCountryAndCertificationProps } from '@/components/header/common/filters/countryAndRatings/CountryAndCertificationFilter';
 import { useMoviesQuery } from '@/lib/queries/moviesQuery';
-import type { CountryAndRating, Sort, SortOrderState } from '@/lib/types';
-import { useSearchParams } from 'next/navigation';
-import {
-  ObjectParam,
-  StringParam,
-  useQueryParam,
-  withDefault,
-} from 'use-query-params';
+import { parseAsCountryAndRating, parseAsSort } from '@/lib/queryParsers';
+import type { CountryAndRating, Sort } from '@/lib/types';
 
 const defaultSortOrderParams = {
   order: 'Desc',
   by: 'Popularity',
 };
 
+const pageQueryParsers = {
+  page: parseAsString.withDefault('1'),
+  query: parseAsString.withDefault(''),
+  isNsfw: parseAsString.withDefault('false'),
+  include_video: parseAsString.withDefault('false'),
+  sort: parseAsSort.withDefault(defaultSortOrderParams),
+  countryAndRating: parseAsCountryAndRating.withDefault(
+    defaultCountryAndCertificationProps,
+  ),
+};
+
 export default function usePageQueryParam() {
-  const searchParams = useSearchParams();
-  const [page, setPage] = useQueryParam(
-    'page',
-    withDefault(StringParam, searchParams.get('page')),
-  );
-  const [searchString, _] = useQueryParam(
-    'query',
-    withDefault(StringParam, searchParams.get('query')),
-  );
-  const [isNsfw, setIsNsfw] = useQueryParam(
-    'isNsfw',
-    withDefault(StringParam, 'false'),
-  );
-  const [includeVideo, setIncludeVideo] = useQueryParam(
-    'include_video',
-    withDefault(StringParam, 'false'),
-  );
-  const [sort, setSort] = useQueryParam(
-    'sort',
-    withDefault(ObjectParam, defaultSortOrderParams),
-  );
-  const resetSortOrderFilter = () => {
-    setSort(defaultSortOrderParams);
-  };
-  const getQuerySortByValues = (sort: SortOrderState) => ({
-    sortOrder: sort.order,
-    sortBy: sort.by,
+  const [params, setParams] = useQueryStates(pageQueryParsers, {
+    history: 'push',
   });
-  const { sortBy, sortOrder } = getQuerySortByValues(sort as SortOrderState);
-  const [countryAndCertification, setCountryAndCertification] = useQueryParam(
-    'countryAndRating',
-    withDefault(ObjectParam, defaultCountryAndCertificationProps),
-  );
-  const { country, rating } = countryAndCertification as CountryAndRating;
+  const {
+    page,
+    query: searchString,
+    isNsfw,
+    include_video: includeVideo,
+    sort,
+    countryAndRating: countryAndCertification,
+  } = params;
+
+  const setPage = (page: string) => setParams({ page });
+  const setIsNsfw = (isNsfw: string) => setParams({ isNsfw });
+  const setIncludeVideo = (include_video: string) =>
+    setParams({ include_video });
+  const setSort = (sort: Sort) => setParams({ sort });
+  const resetSortOrderFilter = () => setSort(defaultSortOrderParams);
+  const setCountryAndCertification = (countryAndRating: CountryAndRating) =>
+    setParams({ countryAndRating });
+
+  // Built from the same state as the query key. The URL itself is updated a
+  // moment later, so reading it here could cache one page under another's key.
+  const searchParams = new URLSearchParams({ page });
+  if (searchString) searchParams.set('query', searchString);
+  if (includeVideo === 'true') searchParams.set('include_video', includeVideo);
 
   const { data, isLoading, isError } = useMoviesQuery({
-    searchString: searchString || '',
-    pageNumber: page || '1',
+    searchString,
+    pageNumber: page,
     isNsfw,
     includeVideo,
-    sortBy,
-    sortOrder,
-    country,
-    rating,
+    sortBy: sort.by,
+    sortOrder: sort.order,
+    country: countryAndCertification.country,
+    rating: countryAndCertification.rating,
     searchParams,
   });
+  const totalPages: number = data?.total_pages || 500;
   const moviesProps = {
     data,
     isLoading,
     isError,
     setPage,
-    page: page || '1',
-    totalPages: data?.total_pages || 500,
+    page,
+    totalPages,
   };
   const headerProps = {
     setPage,
-    page: page || '1',
-    searchString: searchString || '',
-    totalPages: data?.total_pages || 500,
+    page,
+    searchString,
+    totalPages,
     isNsfw,
     setIsNsfw,
     includeVideo,
     setIncludeVideo,
-    sortBy,
-    sortOrder,
+    sortBy: sort.by,
+    sortOrder: sort.order,
     resetSortOrderFilter,
-    sort: sort as Sort,
+    sort,
     setSort,
-    countryAndCertification: countryAndCertification as CountryAndRating,
+    countryAndCertification,
     setCountryAndCertification,
   };
 
