@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { useState } from 'react';
 import ImageSkeleton from '@/components/common/ImageSkeleton';
 import Collection from '@/components/moviePage/pageComponents/Collection';
 import Companies from '@/components/moviePage/pageComponents/Companies';
@@ -10,8 +12,6 @@ import ReleaseDate from '@/components/moviePage/pageComponents/ReleaseDate';
 import MovieSkeleton from '@/components/moviePage/pageComponents/Skeleton';
 import Title from '@/components/moviePage/pageComponents/Title';
 import type { MovieProps } from '@/lib/types';
-import Image from 'next/image';
-import { useState } from 'react';
 
 export default function Movie({ data, isError, isLoading, slug }: MovieProps) {
   const [imageLoaded, setImageLoaded] = useState(false);

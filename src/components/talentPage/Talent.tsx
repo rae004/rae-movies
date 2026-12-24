@@ -1,11 +1,11 @@
+import Image from 'next/image';
+import { useState } from 'react';
 import ImageSkeleton from '@/components/common/ImageSkeleton';
 import { Biography } from '@/components/talentPage/pageComponents/Biography';
 import LifeEvents from '@/components/talentPage/pageComponents/LifeEvents';
 import Name from '@/components/talentPage/pageComponents/Name';
 import TalentSkeleton from '@/components/talentPage/pageComponents/Skeleton';
 import type { MovieProps } from '@/lib/types';
-import Image from 'next/image';
-import { useState } from 'react';
 
 export default function Talent({ data, isLoading, isError, slug }: MovieProps) {
   const [imageLoaded, setImageLoaded] = useState(false);

@@ -1,5 +1,5 @@
-import ThemesList from '@/components/header/common/theme/ThemesList';
 import { useEffect, useState } from 'react';
+import ThemesList from '@/components/header/common/theme/ThemesList';
 
 export default function ThemePicker() {
   const [theme, setTheme] = useState('');
@@ -44,8 +44,8 @@ export default function ThemePicker() {
           className="h-2 w-2 fill-current opacity-60 inline-block"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 2048 2048">
-          <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z" />
           <title>Theme Picker Chevron</title>
+          <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z" />
         </svg>
       </div>
       <ThemesList

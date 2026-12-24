@@ -1,6 +1,6 @@
+import { useSearchParams } from 'next/navigation';
 import ReloadIcon from '@/components/common/ReloadIcon';
 import type { SortOrderState } from '@/lib/types';
-import { useSearchParams } from 'next/navigation';
 
 export default function SortByFilter({
   resetSortOrderFilter,

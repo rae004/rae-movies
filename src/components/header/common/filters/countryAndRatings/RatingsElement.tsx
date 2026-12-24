@@ -1,5 +1,5 @@
-import type { CountryAndRating, Rating } from '@/lib/types';
 import { useState } from 'react';
+import type { CountryAndRating, Rating } from '@/lib/types';
 
 export default function Ratings({
   setCountryAndCertification,

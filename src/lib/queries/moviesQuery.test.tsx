@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-import { useMoviesQuery } from '@/lib/queries/moviesQuery';
-import type { MoviesQueryProps } from '@/lib/types';
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { useMoviesQuery } from '@/lib/queries/moviesQuery';
+import type { MoviesQueryProps } from '@/lib/types';
 
 const fetchMock = vi.fn();
 
