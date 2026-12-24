@@ -20,10 +20,12 @@ export async function GET(request: Request) {
 
   try {
     const talentId = clientUrl.searchParams.get('talentId');
-    if (talentId) {
+    // Digits only: the ID becomes part of the URL path, so anything else (such
+    // as "../") could reach other TMDB endpoints with our token.
+    if (talentId && /^\d+$/.test(talentId)) {
       tmdbPopularMoviesUrl = path.join(tmdbPopularMoviesUrl, talentId);
     } else {
-      console.error('No talentId provided...');
+      console.error('Missing or invalid talentId...');
       return Response.error();
     }
 
